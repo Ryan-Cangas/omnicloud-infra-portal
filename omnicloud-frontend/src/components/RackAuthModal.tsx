@@ -1,202 +1,152 @@
 import React, { useState } from "react";
-import { CornerScrews } from "./CornerScrews";
 import { AuthUser } from "../types/omnicloud";
 import { loginOperator } from "../services/OmnicloudApi";
+import { CornerScrews } from "./CornerScrews";
 
 interface RackAuthModalProps {
   onAuthenticated: (user: AuthUser) => void;
-  onContinueOffline?: () => void;
+  onContinueOffline: () => void;
+  inline?: boolean;
 }
 
 export const RackAuthModal: React.FC<RackAuthModalProps> = ({
   onAuthenticated,
   onContinueOffline,
+  inline = false,
 }) => {
   const [username, setUsername] = useState("admin-01");
   const [password, setPassword] = useState("");
   const [mfaCode, setMfaCode] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMsg(null);
-    setSubmitting(true);
+    setError(null);
+    setLoading(true);
     try {
-      const { user } = await loginOperator(username.trim(), password, mfaCode);
-      onAuthenticated(user);
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Authentication failed.",
+      const auth = await loginOperator(
+        username.trim(),
+        password,
+        mfaCode.trim(),
       );
+      onAuthenticated(auth.user);
+    } catch (err: any) {
+      setError(err?.message || "Authentication failed.");
     } finally {
-      setSubmitting(false);
+      setLoading(false);
     }
   };
 
-  return (
-    <div
-      className="tty-backdrop"
-      style={{
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "16px",
-      }}
-      role="dialog"
-      aria-modal="true"
-      aria-label="OmniCloud Control Plane Authentication"
-    >
-      <div
-        className="rack-header-plate"
-        style={{ width: "100%", maxWidth: "460px", margin: 0 }}
-      >
-        <CornerScrews />
-        <div className="rack-serial-bar">
-          <span>UNIT 1U // JWT CONTROL PLANE GATE</span>
-          <span>PORT 8443 · TOTP</span>
-        </div>
+  const handleVisitorLogin = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      const auth = await loginOperator("guest", "password123", "");
+      onAuthenticated(auth.user);
+    } catch {
+      onContinueOffline();
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        <div style={{ padding: "20px 22px 22px" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              marginBottom: "16px",
-            }}
-          >
-            <div className="rack-monogram" aria-hidden="true">
-              OC
-            </div>
-            <div>
-              <h2 className="rack-title" style={{ fontSize: "17px" }}>
-                OPERATOR AUTHENTICATION
-              </h2>
-              <div className="rack-submeta">
-                PVE-SERVER · FASTAPI JWT + MICROSOFT AUTHENTICATOR
-              </div>
-            </div>
+  const gatewayForm = (
+    <div className="totem-gateway-body">
+      {/* Prominent Visitor Read-Only Module */}
+      <div className="visitor-access-box">
+        <div className="visitor-access-info">
+          <div className="visitor-access-header">
+            <span className="visitor-badge">Read-Only Access</span>
+            <span className="visitor-title">Visitor Inspection Mode</span>
           </div>
-
-          <form
-            onSubmit={handleSubmit}
-            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
-          >
-            <div>
-              <label
-                className="micro-label"
-                htmlFor="rack-auth-user"
-                style={{ display: "block", marginBottom: "5px" }}
-              >
-                OPERATOR USERNAME
-              </label>
-              <input
-                id="rack-auth-user"
-                type="text"
-                className="rack-input"
-                style={{ width: "100%" }}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                autoComplete="username"
-                required
-              />
-            </div>
-
-            <div>
-              <label
-                className="micro-label"
-                htmlFor="rack-auth-pass"
-                style={{ display: "block", marginBottom: "5px" }}
-              >
-                PASSPHRASE
-              </label>
-              <input
-                id="rack-auth-pass"
-                type="password"
-                className="rack-input"
-                style={{ width: "100%" }}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-                placeholder="••••••••••••"
-                required
-              />
-            </div>
-
-            <div>
-              <label
-                className="micro-label"
-                htmlFor="rack-auth-mfa"
-                style={{ display: "block", marginBottom: "5px" }}
-              >
-                TOTP MFA CODE (SUPERADMIN REQUIRED)
-              </label>
-              <input
-                id="rack-auth-mfa"
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                className="rack-input"
-                style={{ width: "100%", letterSpacing: "0.24em" }}
-                value={mfaCode}
-                onChange={(e) =>
-                  setMfaCode(e.target.value.replace(/[^0-9]/g, ""))
-                }
-                placeholder="000000"
-              />
-            </div>
-
-            {errorMsg && (
-              <div
-                className="mono"
-                style={{
-                  padding: "8px 10px",
-                  fontSize: "11.5px",
-                  background: "rgba(224, 60, 31, 0.12)",
-                  border: "1px solid var(--signal-vermilion)",
-                  color: "var(--signal-vermilion)",
-                  borderRadius: "2px",
-                }}
-              >
-                [AUTH-ERR] {errorMsg}
-              </div>
-            )}
-
-            <div
-              style={{
-                display: "flex",
-                gap: "8px",
-                marginTop: "6px",
-                flexWrap: "wrap",
-              }}
-            >
-              <button
-                type="submit"
-                className="console-keycap"
-                style={{
-                  flex: 1,
-                  minHeight: "34px",
-                  background: "var(--signal-vermilion)",
-                  borderColor: "var(--signal-vermilion)",
-                  color: "#FFFFFF",
-                }}
-                disabled={submitting}
-              >
-                {submitting ? "VERIFYING JWT..." : "ISSUE SESSION TOKEN ↵"}
-              </button>
-
-              {onContinueOffline && (
-                <button
-                  type="button"
-                  className="theme-switch-btn"
-                  onClick={onContinueOffline}
-                >
-                  PREVIEW LOCAL CACHE
-                </button>
-              )}
-            </div>
-          </form>
+          <p className="visitor-desc">
+            Visiting Ryan&apos;s home server? Enter with one click to inspect
+            live cluster telemetry and mesh topology.
+          </p>
         </div>
+        <button
+          type="button"
+          className="visitor-enter-btn"
+          disabled={loading}
+          onClick={handleVisitorLogin}
+        >
+          {loading ? "Connecting..." : "Enter as Visitor →"}
+        </button>
+      </div>
+
+      <div className="gateway-seam-divider">Or SuperAdmin Credentials</div>
+
+      {error && <div className="rack-error-banner">{error}</div>}
+
+      <form onSubmit={handleSubmit} className="rack-auth-form">
+        <div className="gateway-form-grid">
+          <label className="rack-field">
+            <span className="rack-field-label">Operator Username</span>
+            <input
+              type="text"
+              className="rack-input"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              autoComplete="username"
+            />
+          </label>
+
+          <label className="rack-field">
+            <span className="rack-field-label">Passphrase</span>
+            <input
+              type="password"
+              className="rack-input"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••••••"
+              required
+              autoComplete="current-password"
+            />
+          </label>
+        </div>
+
+        <label className="rack-field">
+          <span className="rack-field-label">
+            <span>TOTP MFA Code</span>
+            <span className="rack-field-hint">SuperAdmin Required</span>
+          </span>
+          <input
+            type="text"
+            className="rack-input"
+            inputMode="numeric"
+            maxLength={6}
+            value={mfaCode}
+            onChange={(e) => setMfaCode(e.target.value)}
+            placeholder="000000"
+            style={{ letterSpacing: "0.18em" }}
+          />
+        </label>
+
+        <button type="submit" className="rack-submit-btn" disabled={loading}>
+          {loading ? "VERIFYING TOKEN CLAIMS..." : "AUTHORIZE SUPERADMIN ↵"}
+        </button>
+      </form>
+    </div>
+  );
+
+  if (inline) {
+    return gatewayForm;
+  }
+
+  return (
+    <div className="auth-backdrop">
+      <div className="totem-monolith" style={{ position: "relative" }}>
+        <CornerScrews />
+        <div className="totem-pedestal">
+          <span className="totem-pedestal-left">
+            <span className="totem-pedestal-dot" />
+            Control Plane Gateway
+          </span>
+          <span className="totem-pedestal-right">JWT Auth</span>
+        </div>
+        {gatewayForm}
       </div>
     </div>
   );

@@ -857,3 +857,348 @@ body {
     padding: 6px;
   }
 }
+
+/*Login Page*/
+
+/* ==========================================================================
+   UNIFIED VERTICAL MONOLITH CHASSIS (SINGLE-VIEWPORT GATEWAY)
+   ========================================================================== */
+
+.totem-viewport {
+  min-height: 100vh;
+  background-color: var(--rack-chassis);
+  color: var(--rack-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 16px;
+  position: relative;
+}
+
+.totem-top-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.95);
+  z-index: 40;
+  pointer-events: none;
+}
+
+.totem-monolith {
+  width: 100%;
+  max-width: 640px;
+  background-color: var(--rack-plate);
+  border: 1px solid var(--rack-border);
+  border-top: 1px solid #ffffff;
+  box-shadow: 0 6px 0 var(--rack-border);
+  border-radius: var(--radius-chassis);
+  position: relative;
+  overflow: hidden;
+  animation: chassis-mount 0.45s var(--ease-mechanical) both;
+}
+
+@keyframes chassis-mount {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.totem-hero-body {
+  padding: 36px 36px 28px;
+}
+
+.totem-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--rack-ink);
+  margin: 0;
+  user-select: none;
+}
+
+.totem-slogan {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--rack-ink-secondary);
+}
+
+/* Dark Hardware Pedestal Joining Header & Auth Deck */
+.totem-pedestal {
+  background-color: var(--rack-well-dark);
+  color: var(--rack-ink-inverse);
+  padding: 12px 36px;
+  border-top: 1px solid var(--rack-ink);
+  border-bottom: 1px solid var(--rack-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.totem-pedestal-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f4f2ed;
+  font-weight: 600;
+}
+
+.totem-pedestal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--signal-online);
+  display: inline-block;
+}
+
+.totem-pedestal-right {
+  color: #a3a098;
+}
+
+.totem-gateway-body {
+  padding: 28px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Visitor Read-Only Module */
+.visitor-access-box {
+  background-color: var(--rack-recess);
+  border: 1px solid var(--rack-border);
+  border-left: 3px solid var(--signal-online);
+  border-radius: var(--radius-control);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.visitor-access-info {
+  flex: 1 1 260px;
+}
+
+.visitor-access-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.visitor-badge {
+  background-color: var(--signal-online);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.visitor-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rack-ink);
+}
+
+.visitor-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--rack-ink-secondary);
+}
+
+.visitor-enter-btn {
+  background-color: var(--rack-ink);
+  color: var(--rack-ink-inverse);
+  border: 1px solid var(--rack-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 11px 16px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s var(--ease-mechanical),
+    border-color 0.15s var(--ease-mechanical);
+}
+
+.visitor-enter-btn:hover:not(:disabled) {
+  background-color: var(--signal-online);
+  border-color: var(--signal-online);
+}
+
+.visitor-enter-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Seam Divider */
+.gateway-seam-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rack-ink-muted);
+}
+
+.gateway-seam-divider::before,
+.gateway-seam-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--rack-border);
+}
+
+/* Machined Hardware Form Controls */
+.rack-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gateway-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.rack-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rack-field-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rack-ink-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rack-field-hint {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--rack-ink-muted);
+}
+
+.rack-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 12px;
+  background-color: var(--rack-recess);
+  border: 1px solid var(--rack-border);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--rack-ink);
+  transition:
+    border-color 0.15s var(--ease-mechanical),
+    background-color 0.15s var(--ease-mechanical);
+}
+
+.rack-input::placeholder {
+  color: var(--rack-ink-muted);
+}
+
+.rack-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--rack-ink);
+}
+
+.rack-submit-btn {
+  width: 100%;
+  height: 42px;
+  margin-top: 4px;
+  background-color: var(--signal-vermilion);
+  border: 1px solid var(--signal-vermilion);
+  border-radius: var(--radius-control);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s var(--ease-mechanical);
+}
+
+.rack-submit-btn:hover:not(:disabled) {
+  background-color: var(--signal-vermilion-hover);
+}
+
+.rack-submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rack-error-banner {
+  padding: 10px 14px;
+  border: 1px solid var(--signal-vermilion);
+  background-color: rgba(224, 60, 31, 0.08);
+  color: var(--signal-vermilion);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border-radius: var(--radius-control);
+}
+
+@media (max-width: 640px) {
+  .totem-hero-body {
+    padding: 28px 20px 22px;
+  }
+  .totem-pedestal {
+    padding: 10px 20px;
+  }
+  .totem-gateway-body {
+    padding: 22px 20px 28px;
+  }
+  .gateway-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .visitor-enter-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

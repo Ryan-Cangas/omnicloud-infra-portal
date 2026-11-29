@@ -127,6 +127,9 @@ export const App: React.FC = () => {
     setStoredToken(null);
     setUser(null);
     setApiOnline(false);
+    setTelemetry(null);
+    setMeshData(null);
+    setLiveAlerts([]);
     setAuthModalOpen(true);
   };
 
@@ -181,6 +184,43 @@ export const App: React.FC = () => {
       setPendingPowerVmids((prev) => prev.filter((id) => id !== vmid));
     }
   };
+
+  // Vertical Monolith Totem Landing & Gateway View when unauthenticated
+  if (!user && authModalOpen) {
+    return (
+      <div className="totem-viewport">
+        <div className="totem-top-light" />
+
+        <div className="totem-monolith">
+          <CornerScrews />
+
+          <div className="totem-hero-body">
+            <h1 className="totem-title">OMNICLOUD</h1>
+
+            <p className="totem-slogan">
+              Unified Proxmox VE hypervisor control, Terraform &amp; Ansible
+              infrastructure automation, zero-trust Tailscale networking, and
+              real-time SIEM security telemetry.
+            </p>
+          </div>
+
+          <div className="totem-pedestal">
+            <span className="totem-pedestal-left">
+              <span className="totem-pedestal-dot" />
+              Sovereign Control Plane
+            </span>
+            <span className="totem-pedestal-right">JWT Auth</span>
+          </div>
+
+          <RackAuthModal
+            inline
+            onAuthenticated={handleAuthenticated}
+            onContinueOffline={() => setAuthModalOpen(false)}
+          />
+        </div>
+      </div>
+    );
+  }
 
   const onlineCount = workloads.filter((w) => w.state === "running").length;
   const totalRamGb = workloads.reduce((acc, w) => acc + w.ramPoolGb, 0);
@@ -270,7 +310,7 @@ export const App: React.FC = () => {
         </Suspense>
       )}
 
-      {authModalOpen && (
+      {authModalOpen && user && (
         <RackAuthModal
           onAuthenticated={handleAuthenticated}
           onContinueOffline={() => setAuthModalOpen(false)}

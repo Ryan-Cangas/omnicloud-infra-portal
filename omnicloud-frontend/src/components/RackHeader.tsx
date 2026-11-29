@@ -36,8 +36,8 @@ export const RackHeader: React.FC<RackHeaderProps> = ({
   onOpenAuth,
   onLogout,
 }) => {
-  const displayName = (user?.name || "OPERATOR").toUpperCase();
-  const displayRole = (user?.role || "GUEST").toUpperCase();
+  const displayName = (user?.name || "VISITOR").toUpperCase();
+  const displayRole = (user?.role || "READ-ONLY").toUpperCase();
 
   return (
     <header>
@@ -59,31 +59,22 @@ export const RackHeader: React.FC<RackHeaderProps> = ({
               <div className="rack-title-line">
                 <h1 className="rack-title">OMNICLOUD // RACK UNIT 01</h1>
                 {user ? (
-                  <button
-                    type="button"
-                    className="jwt-badge"
-                    onClick={onLogout}
-                    title="Click to sign out and revoke local JWT"
-                    style={{ cursor: "pointer" }}
-                  >
+                  <span className="jwt-badge">
                     <span className="led-dot led-online" />
                     JWT VALID - {displayName}
-                  </button>
+                  </span>
                 ) : (
-                  <button
-                    type="button"
+                  <span
                     className="jwt-badge"
-                    onClick={onOpenAuth}
                     style={{
-                      cursor: "pointer",
-                      borderColor: "var(--signal-vermilion)",
-                      color: "var(--signal-vermilion)",
-                      background: "rgba(224, 60, 31, 0.08)",
+                      borderColor: "var(--signal-online)",
+                      color: "var(--signal-online)",
+                      background: "rgba(21, 128, 61, 0.10)",
                     }}
                   >
-                    <span className="led-dot led-vermilion" />
-                    UNAUTHENTICATED · SIGN IN
-                  </button>
+                    <span className="led-dot led-online" />
+                    VISITOR · READ-ONLY
+                  </span>
                 )}
               </div>
               <div className="rack-submeta">
@@ -123,6 +114,20 @@ export const RackHeader: React.FC<RackHeaderProps> = ({
                 className={`led-dot ${theme === "dark" ? "led-vermilion" : "led-online"}`}
               />
               {theme === "light" ? "PUTTY // LIGHT" : "OBSIDIAN // DARK"}
+            </button>
+
+            <button
+              type="button"
+              className="theme-switch-btn"
+              onClick={user ? onLogout : onOpenAuth}
+              title="Sign out and return to Control Plane Gateway"
+              style={{
+                borderColor: "var(--signal-vermilion)",
+                color: "var(--signal-vermilion)",
+                fontWeight: 600,
+              }}
+            >
+              SIGN OUT ⏏
             </button>
           </div>
         </div>

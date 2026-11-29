@@ -293,7 +293,7 @@ body {
 /* 5-Channel Selector Strip */
 .channel-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
   margin-top: 12px;
   background: var(--rack-recess);
@@ -507,19 +507,27 @@ body {
 }
 
 .rack-input {
-  height: 32px;
-  padding: 0 10px;
-  background: var(--rack-plate);
+  height: 38px;
+  padding: 0 12px;
+  background: var(--rack-recess);
   border: 1px solid var(--rack-border);
   border-radius: var(--radius-control);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--rack-ink);
-  min-width: 200px;
+  width: 100%;
+  transition:
+    border-color 0.15s var(--ease-mechanical),
+    background-color 0.15s var(--ease-mechanical);
+}
+
+.rack-input::placeholder {
+  color: var(--rack-ink-muted);
 }
 
 .rack-input:focus {
   outline: none;
+  background-color: var(--rack-plate);
   border-color: var(--rack-border-strong);
 }
 
@@ -841,25 +849,6 @@ body {
   gap: 14px;
 }
 
-@media (max-width: 1024px) {
-  .kpi-grid-3,
-  .catalog-grid {
-    grid-template-columns: 1fr;
-  }
-  .channel-strip {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 6px;
-    margin-top: 12px;
-    background: var(--rack-recess);
-    border: 1px solid var(--rack-border);
-    border-radius: var(--radius-chassis);
-    padding: 6px;
-  }
-}
-
-/*Login Page*/
-
 /* ==========================================================================
    UNIFIED VERTICAL MONOLITH CHASSIS (SINGLE-VIEWPORT GATEWAY)
    ========================================================================== */
@@ -887,6 +876,10 @@ body {
   pointer-events: none;
 }
 
+[data-theme="dark"] .totem-top-light {
+  background: rgba(255, 255, 255, 0.14);
+}
+
 .totem-monolith {
   width: 100%;
   max-width: 640px;
@@ -898,6 +891,11 @@ body {
   position: relative;
   overflow: hidden;
   animation: chassis-mount 0.45s var(--ease-mechanical) both;
+}
+
+[data-theme="dark"] .totem-monolith {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 0 #08090a;
 }
 
 @keyframes chassis-mount {
@@ -950,6 +948,11 @@ body {
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+[data-theme="dark"] .totem-pedestal {
+  border-top-color: var(--rack-border);
+  border-bottom-color: var(--rack-border);
 }
 
 .totem-pedestal-left {
@@ -1033,9 +1036,9 @@ body {
 }
 
 .visitor-enter-btn {
-  background-color: var(--rack-ink);
+  background-color: var(--rack-well-dark);
   color: var(--rack-ink-inverse);
-  border: 1px solid var(--rack-ink);
+  border: 1px solid var(--rack-well-dark);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -1047,12 +1050,20 @@ body {
   white-space: nowrap;
   transition:
     background-color 0.15s var(--ease-mechanical),
-    border-color 0.15s var(--ease-mechanical);
+    border-color 0.15s var(--ease-mechanical),
+    color 0.15s var(--ease-mechanical);
+}
+
+[data-theme="dark"] .visitor-enter-btn {
+  background-color: var(--rack-plate);
+  color: var(--rack-ink);
+  border-color: var(--rack-border);
 }
 
 .visitor-enter-btn:hover:not(:disabled) {
   background-color: var(--signal-online);
   border-color: var(--signal-online);
+  color: #ffffff;
 }
 
 .visitor-enter-btn:disabled {
@@ -1118,32 +1129,6 @@ body {
   color: var(--rack-ink-muted);
 }
 
-.rack-input {
-  width: 100%;
-  box-sizing: border-box;
-  height: 38px;
-  padding: 0 12px;
-  background-color: var(--rack-recess);
-  border: 1px solid var(--rack-border);
-  border-radius: var(--radius-control);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--rack-ink);
-  transition:
-    border-color 0.15s var(--ease-mechanical),
-    background-color 0.15s var(--ease-mechanical);
-}
-
-.rack-input::placeholder {
-  color: var(--rack-ink-muted);
-}
-
-.rack-input:focus {
-  outline: none;
-  background-color: #ffffff;
-  border-color: var(--rack-ink);
-}
-
 .rack-submit-btn {
   width: 100%;
   height: 42px;
@@ -1182,6 +1167,16 @@ body {
   font-family: var(--font-mono);
   font-size: 12px;
   border-radius: var(--radius-control);
+}
+
+@media (max-width: 1024px) {
+  .kpi-grid-3,
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .channel-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
